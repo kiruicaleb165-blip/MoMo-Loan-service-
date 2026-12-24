@@ -1,0 +1,137 @@
+* { box-sizing: border-box; }
+:root { --navy: #073967; --deep-navy: #1d2542; --yellow: #ffd500; --muted: #888; --page: #f5f5f5; }
+body { margin: 0; background: var(--page); color: #454545; font-family: Arial, Helvetica, sans-serif; }
+button, input, select, textarea { font: inherit; }
+.topbar { height: 50px; width: 100%; background: var(--navy); color: #a7b8ca; display: flex; align-items: center; justify-content: center; position: relative; }
+.brand { height: 100%; display: flex; align-items: center; gap: 7px; }
+.brand-mark { height: 30px; min-width: 38px; padding: 0 4px; border-radius: 9px; background: var(--yellow); color: var(--navy); font-size: 22px; font-weight: 900; letter-spacing: -2px; display: inline-flex; align-items: center; justify-content: center; font-style: italic; }
+.brand-caption { color: #9a9a9a; font-size: 13px; align-self: flex-end; margin-bottom: 10px; }
+#brandCaption { display: none; }
+.back-link, .menu-button { position: absolute; top: 0; height: 100%; border: 0; background: transparent; color: #a7b8ca; font-size: 14px; }
+.back-link { left: 20px; padding: 0; }
+.back-link span { margin-left: 5px; }
+.menu-button { right: 21px; width: 30px; padding: 8px 0; display: flex; flex-direction: column; justify-content: center; gap: 5px; }
+.menu-button i { display: block; background: currentColor; width: 27px; height: 2px; border-radius: 2px; }
+main { min-height: calc(100vh - 50px); padding: 1px 15px 70px; }
+.welcome-card, .application-card { width: min(100%, 680px); margin: 86px auto 30px; padding: 34px 30px; background: #fff; border-radius: 12px; box-shadow: 0 12px 38px rgba(0,0,0,.055); }
+.welcome-card { text-align: center; }
+h1 { color: var(--deep-navy); font-size: 26px; line-height: 1.2; margin: 0; font-weight: 700; }
+.welcome-subtitle { margin: 6px 0 25px; font-size: 16px; color: var(--muted); }
+.calculator { text-align: left; padding: 18px 18px 19px; background: #fafafa; border: 1px solid #e9e9e9; border-radius: 9px; }
+.calculator h2 { color: var(--deep-navy); font-size: 19px; margin: 0 0 14px; }
+.calculator-values { display: grid; grid-template-columns: 1fr auto; row-gap: 6px; align-items: center; font-size: 16px; }
+.calculator-values strong { color: var(--yellow); text-align: right; }
+.range-wrap { margin: 14px 0 17px; }
+input[type="range"] { appearance: none; width: 100%; height: 5px; border-radius: 6px; background: linear-gradient(to right, var(--yellow) 0%, var(--yellow) 0%, #ddd 0%, #ddd 100%); outline: none; display: block; }
+input[type="range"]::-webkit-slider-thumb { appearance: none; width: 19px; height: 19px; background: var(--yellow); border: 3px solid white; border-radius: 50%; box-shadow: 0 0 0 3px rgba(255,213,0,.13); cursor: pointer; }
+input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; background: var(--yellow); border: 3px solid white; border-radius: 50%; box-shadow: 0 0 0 3px rgba(255,213,0,.13); cursor: pointer; }
+.range-labels { display: flex; justify-content: space-between; color: var(--muted); font-size: 14px; margin-top: 4px; }
+.payment-box { min-height: 82px; padding: 12px 16px; border: 1px solid #e9e9e9; border-radius: 9px; background: white; display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 14px; }
+.payment-box strong { color: var(--yellow); font-size: 24px; line-height: 1.2; text-align: center; }
+.payment-box strong small, .payment-box strong b { display: block; font-size: inherit; }
+.primary-button, .secondary-button { min-height: 56px; padding: 12px 18px; border: 0; border-radius: 9px; text-transform: uppercase; font-weight: 700; letter-spacing: 1px; font-size: 18px; cursor: pointer; }
+.primary-button { background: linear-gradient(110deg, #063865, #074985); color: white; }
+.primary-button:hover { filter: brightness(1.07); }
+.start-button { width: 100%; margin-top: 21px; }
+.application-card { margin-top: 27px; padding: 30px 26px; }
+.form-heading { text-align: center; margin-bottom: 24px; }
+.telegram-settings { margin: 0 0 22px; padding: 14px; border: 1px solid #e5e5e5; border-radius: 8px; background: #fafafa; }
+.telegram-settings summary { color: var(--deep-navy); font-weight: 700; cursor: pointer; }
+.telegram-settings label { display: block; margin: 14px 0 6px; font-size: 15px; }
+.telegram-settings input { width: 100%; height: 46px; padding: 0 12px; border: 1px solid #ddd; border-radius: 7px; color: var(--deep-navy); background: white; }
+.telegram-settings p { margin: 10px 0 0; color: #777; font-size: 13px; line-height: 1.45; }
+.form-heading h1 { font-size: 27px; }
+.form-heading p { color: var(--muted); margin: 4px 0 16px; font-size: 16px; }
+.progress { display: flex; gap: 8px; }
+.progress span { height: 4px; flex: 1; background: #ddd; border-radius: 5px; }
+.progress span.active { background: var(--yellow); }
+.form-step > label, .name-fields label { display: block; font-size: 18px; margin: 0 0 6px; }
+.form-step > input, .form-step > select, .name-fields input, .phone-field, textarea { width: 100%; height: 59px; border: 1.5px solid #ddd; border-radius: 8px; padding: 0 14px; color: var(--deep-navy); background-color: #fff; font-size: 18px; margin-bottom: 17px; outline: none; }
+.form-step > select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #888 50%), linear-gradient(135deg, #888 50%, transparent 50%); background-position: calc(100% - 15px) 25px, calc(100% - 11px) 25px; background-size: 4px 4px, 4px 4px; background-repeat: no-repeat; }
+.form-step input:focus, .form-step select:focus, .form-step textarea:focus { border-color: var(--yellow); box-shadow: 0 0 0 3px rgba(255,213,0,.2); }
+textarea { height: 84px; resize: vertical; padding-top: 12px; margin-bottom: 20px; }
+textarea::placeholder, input::placeholder { color: #828282; opacity: 1; }
+.full-button { width: 100%; }
+.login-pin { height: 64px; padding: 0 16px; font-size: 22px; letter-spacing: 5px; }
+.name-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+.name-fields input { display: block; margin-top: 6px; }
+.phone-field { display: flex; padding: 0; overflow: hidden; margin: 0; }
+.phone-field span { display: flex; align-items: center; padding: 0 13px; background: #f5f5f5; border-right: 1.5px solid #ddd; color: #555; }
+.phone-field input { flex: 1; min-width: 0; border: 0; outline: 0; padding: 0 13px; color: var(--deep-navy); font-size: 18px; }
+.field-help { color: #888; font-size: 14px; margin: 6px 0 25px; }
+.form-actions { display: flex; gap: 12px; margin-top: 23px; }
+.form-actions > button { flex: 1; }
+.secondary-button { background: #dedede; color: #666; }
+.summary-box { border: 1px solid #ddd; border-left: 4px solid var(--yellow); border-radius: 9px; background: #fbfdfd; padding: 16px 15px; margin-top: 1px; }
+.summary-box h2 { color: var(--deep-navy); font-size: 18px; margin: 0 0 12px; }
+.summary-box div { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid #eee; font-size: 15px; }
+.summary-box div:last-child { border-bottom: 0; }
+.summary-box div span { color: #888; }
+.summary-box strong { color: var(--deep-navy); text-align: right; font-weight: 400; }
+.login-card { width: min(100%, 480px); margin: 54px auto 30px; padding: 34px 30px 30px; background: #fff; border: 1px solid #edf0f3; border-radius: 16px; box-shadow: 0 16px 45px rgba(15, 42, 72, .10); }
+.login-screen { width: min(100%, 680px); min-height: calc(100vh - 106px); margin: 0 auto; background: #fff; display: flex; flex-direction: column; }
+.momo-hero { min-height: 290px; padding: 42px 20px 38px; background: #073967; color: #aebfd1; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.momo-mark { width: 76px; height: 76px; display: grid; place-items: center; border-radius: 17px; background: #ffd500; color: #073967; font-size: 29px; font-style: italic; font-weight: 900; letter-spacing: -3px; }
+.momo-hero h2 { margin: 10px 0 0; color: #ffd500; font-size: 30px; }
+.momo-hero p { margin: 23px 0 0; font-size: 20px; }
+.momo-content { width: 100%; max-width: 590px; margin: 0 auto; padding: 46px 30px 55px; }
+.momo-demo-label { margin: 0 0 12px; color: #786300; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-align: center; }
+.momo-content h1 { margin: 0 0 34px; text-align: center; font-size: 28px; }
+.momo-content > label { display: block; margin: 0 0 8px; color: var(--deep-navy); font-size: 15px; font-weight: 700; }
+.momo-content .login-phone-field { height: 60px; margin-bottom: 34px; }
+.momo-pin-label { margin: 0 0 12px; color: #777; font-size: 16px; text-align: center; }
+.momo-pin-placeholder { display: flex; justify-content: center; gap: 10px; }
+.momo-pin-placeholder span { width: 52px; height: 58px; border: 2px solid #ddd; border-radius: 10px; display: grid; place-items: center; color: #777; font-size: 25px; }
+.momo-safety-note { margin: 18px 0 22px; color: #676767; font-size: 13px; line-height: 1.5; text-align: center; }
+.login-submit:disabled { background: #e5e5e5; color: #888; cursor: not-allowed; }
+.momo-footer { min-height: 180px; margin-top: auto; padding: 38px 20px 28px; border-radius: 50% 50% 0 0 / 13% 13% 0 0; background: #073967; color: #ffd500; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 9px; }
+.momo-footer .momo-mark { width: 58px; height: 58px; font-size: 23px; border-radius: 14px; }
+.momo-footer strong { font-size: 24px; }
+.login-icon { width: 54px; height: 54px; margin: 0 auto 16px; display: grid; place-items: center; border-radius: 50%; background: #fff8ce; color: #786300; font-size: 26px; font-weight: 700; }
+.login-heading { margin-bottom: 27px; }
+.login-heading h1 { font-size: 29px; }
+.login-heading p:last-child { max-width: 300px; margin: 8px auto 0; line-height: 1.5; }
+.login-eyebrow { color: #8a7500 !important; font-size: 12px !important; font-weight: 700; letter-spacing: 1.4px; margin: 0 0 8px !important; }
+.login-card label { display: block; margin: 0 0 8px; color: var(--deep-navy); font-size: 15px; font-weight: 700; }
+.login-phone-field { height: 56px; margin-bottom: 22px; }
+.login-pin { display: block; width: 100%; height: 66px; margin: 0; border: 1.5px solid #ddd; border-radius: 8px; background: #fff; color: var(--deep-navy); font-size: 26px; font-weight: 700; letter-spacing: 10px; text-align: center; }
+.login-pin:focus { border-color: var(--yellow); box-shadow: 0 0 0 3px rgba(255,213,0,.2); outline: none; }
+.login-pin::placeholder { color: #b5b5b5; letter-spacing: 7px; }
+.pin-help { margin: 9px 0 22px; color: #858585; font-size: 13px; line-height: 1.45; }
+.login-submit { min-height: 54px; font-size: 16px; }
+.login-status { margin: 0 0 16px; padding: 11px 12px; border-radius: 7px; background: #eef8f1; color: #267443; font-size: 14px; }
+.success-message { text-align: center; padding: 28px 8px 10px; color: #666; }
+.success-check { margin: 0 auto 14px; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: #eaf7ef; color: #27854a; font-size: 30px; }
+.success-message h2 { color: var(--deep-navy); }
+.success-message p { line-height: 1.5; margin-bottom: 24px; }
+.success-message .primary-button { width: 100%; }
+[hidden] { display: none !important; }
+@media (min-width: 700px) {
+  .topbar { height: 56px; }
+  #brandCaption { display: inline; }
+  main { min-height: calc(100vh - 56px); padding: 1px 24px 80px; }
+  .welcome-card { margin-top: 80px; padding: 50px 54px; }
+  .welcome-card h1 { font-size: 34px; }
+  .welcome-subtitle { font-size: 20px; margin-bottom: 35px; }
+  .calculator { padding: 25px; }
+  .application-card { margin-top: 42px; padding: 46px 54px; }
+  .login-card { margin-top: 70px; padding: 42px 40px 38px; }
+  .login-screen { min-height: calc(100vh - 56px); }
+  .momo-hero { min-height: 360px; }
+  .momo-content { padding: 60px 30px 70px; }
+  .momo-footer { min-height: 220px; }
+  .form-heading { margin-bottom: 34px; }
+}
+@media (max-width: 370px) {
+  .welcome-card, .application-card { padding-left: 20px; padding-right: 20px; }
+  .login-card { padding-left: 20px; padding-right: 20px; }
+  .momo-content { padding-left: 20px; padding-right: 20px; }
+  .momo-pin-placeholder { gap: 6px; }
+  .momo-pin-placeholder span { width: min(52px, 17vw); height: 54px; }
+  .login-pin { letter-spacing: 7px; }
+  .name-fields { gap: 8px; }
+  .name-fields label { font-size: 16px; }
+  .name-fields input { padding: 0 9px; font-size: 16px; }
+  .form-actions { gap: 8px; }
+  .form-actions button { font-size: 15px; padding: 10px 8px; }
+}
